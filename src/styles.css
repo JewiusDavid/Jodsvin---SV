@@ -1,0 +1,123 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-neon: var(--neon);
+  --color-cream: var(--cream);
+  --color-forest: var(--forest);
+  --color-border: var(--border);
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+  --forest: oklch(0.28 0.06 155);
+  --forest-deep: oklch(0.18 0.05 155);
+  --cream: oklch(0.95 0.04 90);
+  --gold: oklch(0.75 0.14 85);
+  --neon: oklch(0.85 0.28 145);
+
+  --background: oklch(0.14 0.04 155);
+  --foreground: oklch(0.95 0.04 90);
+  --card: oklch(0.20 0.05 155);
+  --card-foreground: oklch(0.95 0.04 90);
+  --primary: oklch(0.85 0.28 145);
+  --primary-foreground: oklch(0.14 0.04 155);
+  --secondary: oklch(0.75 0.14 85);
+  --secondary-foreground: oklch(0.14 0.04 155);
+  --muted: oklch(0.25 0.04 155);
+  --muted-foreground: oklch(0.75 0.03 90);
+  --accent: oklch(0.75 0.14 85);
+  --accent-foreground: oklch(0.14 0.04 155);
+  --border: oklch(0.35 0.06 155);
+}
+
+@layer base {
+  * { border-color: var(--color-border); cursor: none; }
+  html, body { background: var(--background); color: var(--foreground); font-family: var(--font-body); }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+  a, button { cursor: none; }
+}
+
+/* Animated background grid */
+@keyframes grid-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 20px oklch(0.85 0.28 145 / 0.5)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 40px oklch(0.85 0.28 145 / 0.9)); }
+}
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes cube-assemble {
+  0% { opacity: 0; transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--tr, 0deg)) scale(0.3); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 1; }
+  50% { opacity: 0.3; }
+  55% { opacity: 1; }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(oklch(0.85 0.28 145 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.85 0.28 145 / 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-drift 20s linear infinite;
+}
+.bg-scanline::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, oklch(0.85 0.28 145 / 0.08) 50%, transparent 100%);
+  height: 200px;
+  animation: scanline 8s linear infinite;
+  z-index: 1;
+}
+.text-glow { text-shadow: 0 0 20px oklch(0.85 0.28 145 / 0.6); }
+.card-glow { box-shadow: 0 0 30px oklch(0.85 0.28 145 / 0.2), inset 0 0 20px oklch(0.85 0.28 145 / 0.05); }
+
+.quantum-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.quantum-reveal.in { opacity: 1; transform: translateY(0); }
+
+.flip-card { perspective: 1200px; }
+.flip-inner { transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.flip-card:hover .flip-inner { transform: rotateX(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateX(180deg); }
